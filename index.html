@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TechPulse | Premium Computers & Accessories</title>
+    <!-- Google Fonts + Font Awesome + Swiper JS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #2563eb;
+        }
+        .logo i {
+            font-size: 2rem;
+            color: #3b82f6;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #2563eb;
+        }
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+        }
+        .nav-icons div {
+            cursor: pointer;
+            color: #475569;
+            transition: 0.2s;
+        }
+        .nav-icons div:hover {
+            color: #2563eb;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Slider Section */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        .swiper-hero {
+            width: 100%;
+            height: 550px;
+        }
+        .hero-slide {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 100%);
+        }
+        .hero-content-slide {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 700px;
+            padding: 2rem;
+        }
+        .hero-content-slide h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero-content-slide p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+        }
+        .hero-content-slide .btn-primary {
+            background: white;
+            color: #2563eb;
+            border: none;
+        }
+        .hero-content-slide .btn-primary:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: white;
+            background: rgba(0,0,0,0.35);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            background: #2563eb;
+        }
+        .swiper-pagination-bullet {
+            background: white;
+            opacity: 0.7;
+        }
+        .swiper-pagination-bullet-active {
+            background: #3b82f6;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 5%;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .section-header p {
+            color: #475569;
+            max-width: 600px;
+            margin: 0.5rem auto 0;
+        }
+
+        /* Product Card Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+            border-color: #cbd5e1;
+        }
+        .product-img {
+            background: #f8fafc;
+            text-align: center;
+            padding: 1.5rem;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-img img {
+            max-width: 100%;
+            max-height: 180px;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        .product-info {
+            padding: 1.2rem;
+        }
+        .product-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .product-category {
+            font-size: 0.8rem;
+            color: #3b82f6;
+            margin: 0.3rem 0;
+            text-transform: capitalize;
+        }
+        .product-price {
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0.5rem 0;
+            font-size: 1.2rem;
+        }
+        .details-btn {
+            background: #eef2ff;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #2563eb;
+            width: 100%;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+        .details-btn:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37,99,235,0.3);
+        }
+        .info-badge {
+            display: inline-block;
+            background: #eef2ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #2563eb;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        .cat-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(37,99,235,0.25);
+        }
+
+        /* Latest Products Swiper */
+        .latest-swiper {
+            padding: 1rem 0.2rem;
+        }
+        .swiper-slide {
+            height: auto;
+        }
+        .latest-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+            transition: 0.2s;
+            height: 100%;
+        }
+        .latest-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px -10px rgba(0,0,0,0.1);
+        }
+        .latest-img {
+            background: #f8fafc;
+            text-align: center;
+            padding: 1rem;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .latest-img img {
+            max-height: 130px;
+            object-fit: contain;
+        }
+        .latest-info {
+            padding: 1rem;
+        }
+        .latest-info h4 {
+            margin-bottom: 0.3rem;
+        }
+        .latest-info .details-btn {
+            margin-top: 0.8rem;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.5rem;
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 2rem;
+            margin: 0 5%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+        .benefit-item {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+        }
+        .benefit-item i {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        .benefit-item h4 {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: #ffffff;
+            border-radius: 32px;
+            margin: 2rem 5%;
+            padding: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .about-text p {
+            color: #334155;
+            line-height: 1.5;
+        }
+        .about-img {
+            flex: 1;
+            text-align: center;
+        }
+        .about-img img {
+            border-radius: 28px;
+            max-width: 100%;
+        }
+
+        /* Contact Page Styles */
+        .contact-page {
+            background: white;
+            border-radius: 40px;
+            margin: 2rem 5%;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-form {
+            flex: 1;
+        }
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: #0f172a;
+        }
+        /* Actionable Contact Items (Links) */
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-detail a, .contact-detail span {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .contact-detail a:hover {
+            color: #2563eb;
+            transform: translateX(3px);
+        }
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: #eef2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #2563eb;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+        .contact-detail:hover .contact-icon {
+            background: #2563eb;
+            color: white;
+            transform: scale(1.05);
+        }
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #2563eb;
+            transition: 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .social-icon:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            font-family: inherit;
+            transition: 0.2s;
+            outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .btn-submit {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s ease;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .details-modal {
+            background: white;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 32px;
+            overflow-y: auto;
+            max-height: 85vh;
+            position: relative;
+            animation: fadeInUp 0.3s ease;
+        }
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.2rem 1.8rem;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: center;
+        }
+        .modal-header h3 { font-size: 1.5rem; }
+        .close-modal { font-size: 1.8rem; cursor: pointer; transition: 0.2s; }
+        .close-modal:hover { color: #ef4444; transform: scale(1.1); }
+        .modal-body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        .modal-img {
+            flex: 1;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.5rem;
+        }
+        .modal-img img { max-width: 100%; max-height: 280px; object-fit: contain; }
+        .modal-details { flex: 1; }
+        .modal-details h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .modal-price { font-size: 1.8rem; font-weight: 800; color: #2563eb; margin: 1rem 0; }
+        .spec-list { list-style: none; margin: 1rem 0; }
+        .spec-list li { padding: 0.4rem 0; display: flex; align-items: center; gap: 8px; }
+        .spec-list i { color: #3b82f6; width: 24px; }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                background: white;
+                padding: 1rem 0;
+                border-radius: 20px;
+            }
+            .nav-links.show { display: flex; }
+            .menu-icon { display: block; }
+            .hero-slider .swiper-hero { height: 450px; }
+            .benefits { flex-direction: column; }
+            .about-section { flex-direction: column; text-align: center; }
+            .contact-grid { flex-direction: column; }
+            .modal-body { flex-direction: column; }
+        }
+        @media (max-width: 550px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .hero-slider .swiper-hero { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo"><i class="fas fa-microchip"></i> TechPulse</div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active-nav">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#category">Categories</a></li>
+        <li><a href="#latest">New Arrivals</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact-page">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+        <div><i class="far fa-heart"></i></div>
+        <div><i class="far fa-user-circle"></i></div>
+    </div>
+</nav>
+
+<!-- Hero Image Slider -->
+<div class="hero-slider" id="home">
+    <div class="swiper swiper-hero">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide hero-slide" style="background-image: url('https://picsum.photos/id/0/1600/600');">
+                <div class="hero-content-slide">
+                    <h1>Ultimate Gaming Gear</h1>
+                    <p>High-performance laptops and desktops for every gamer</p>
+                    <a href="#products" class="btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="swiper-slide hero-slide" style="background-image: url('https://picsum.photos/id/20/1600/600');">
+                <div class="hero-content-slide">
+                    <h1>Premium Accessories</h1>
+                    <p>Keyboards, mice, monitors — everything you need</p>
+                    <a href="#category" class="btn-primary">Explore Accessories <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="swiper-slide hero-slide" style="background-image: url('https://picsum.photos/id/26/1600/600');">
+                <div class="hero-content-slide">
+                    <h1>Build Your Own PC</h1>
+                    <p>Latest GPUs, CPUs, and cooling solutions</p>
+                    <a href="#category" class="btn-primary">Shop Components <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+
+<!-- Benefits Row -->
+<div class="benefits">
+    <div class="benefit-item"><i class="fas fa-truck-fast"></i><h4>Fast Delivery</h4><p>Express shipping worldwide</p></div>
+    <div class="benefit-item"><i class="fas fa-rotate-right"></i><h4>Easy Returns</h4><p>30-day satisfaction guarantee</p></div>
+    <div class="benefit-item"><i class="fas fa-shield-alt"></i><h4>Official Warranty</h4><p>2 years on all devices</p></div>
+    <div class="benefit-item"><i class="fas fa-headset"></i><h4>Expert Support</h4><p>24/7 tech assistance</p></div>
+</div>
+
+<!-- Category Wise Products -->
+<section id="category">
+    <div class="section-header">
+        <h2>Shop by Category</h2>
+        <p>Browse our curated selection of premium tech</p>
+    </div>
+    <div class="category-tabs" id="categoryFilter">
+        <button class="cat-btn active" data-cat="all">All</button>
+        <button class="cat-btn" data-cat="laptop">💻 Laptops</button>
+        <button class="cat-btn" data-cat="desktop">🖥️ Desktops & PCs</button>
+        <button class="cat-btn" data-cat="accessory">🎧 Accessories</button>
+        <button class="cat-btn" data-cat="component">⚙️ Components</button>
+    </div>
+    <div id="categoryProductsGrid" class="product-grid"></div>
+</section>
+
+<!-- Latest Products Swiper -->
+<section id="latest">
+    <div class="section-header">
+        <h2>🔥 Just Landed</h2>
+        <p>Fresh tech, newest releases — be the first to experience</p>
+    </div>
+    <div class="swiper latest-swiper">
+        <div class="swiper-wrapper" id="latestSwiperWrapper"></div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products">
+    <div class="section-header">
+        <h2>⚡ Featured Collection</h2>
+        <p>Editor's pick — bestsellers & top rated gear</p>
+    </div>
+    <div id="allProductsGrid" class="product-grid"></div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+    <div class="about-text">
+        <h3><i class="fas fa-microchip"></i> About TechPulse</h3>
+        <p>Founded in 2020, TechPulse has become a leading destination for enthusiasts, professionals, and gamers. We believe technology should empower, not complicate. That's why we curate only the finest computers, laptops, and accessories — blending innovation with reliability.</p>
+        <p style="margin-top: 1rem;">Our team of experts tests every product to ensure peak performance. Join thousands of happy customers and upgrade your digital experience today.</p>
+        <div style="margin-top: 1.5rem;"><span class="info-badge"><i class="fas fa-trophy"></i> Trusted by 50k+ users</span><span class="info-badge" style="margin-left: 0.8rem;"><i class="fas fa-star"></i> 4.9 Rating</span></div>
+    </div>
+    <div class="about-img"><img src="https://picsum.photos/id/91/500/350" alt="About TechPulse"></div>
+</section>
+
+<!-- Contact Page Section with Actionable Location, Call, Email -->
+<section id="contact-page" class="contact-page">
+    <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>We'd love to hear from you! Reach out for support, inquiries, or just to say hello.</p>
+    </div>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h3><i class="fas fa-map-marker-alt"></i> Visit Us</h3>
+            <!-- Actionable Location: Opens Google Maps -->
+            <div class="contact-detail">
+                <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                <a href="https://maps.google.com/?q=123+Tech+Boulevard+Silicon+Valley+CA+94025" target="_blank" rel="noopener noreferrer">
+                    123 Tech Boulevard, Silicon Valley, CA 94025
+                </a>
+            </div>
+            <!-- Actionable Call: tel: link -->
+            <div class="contact-detail">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <a href="tel:+18001238324">+1 (800) 123-TECH (8324)</a>
+            </div>
+            <!-- Actionable Email: mailto: -->
+            <div class="contact-detail">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <a href="mailto:hello@techpulse.com">hello@techpulse.com</a>
+            </div>
+            <div class="contact-detail">
+                <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                <span>Mon-Fri: 9AM - 7PM | Sat: 10AM - 4PM</span>
+            </div>
+            
+            <h3 style="margin-top: 2rem;"><i class="fas fa-share-alt"></i> Connect With Us</h3>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="contact-form">
+            <h3><i class="fas fa-paper-plane"></i> Send a Message</h3>
+            <form id="contactForm">
+                <div class="form-group"><input type="text" id="contactName" placeholder="Your Full Name" required></div>
+                <div class="form-group"><input type="email" id="contactEmail" placeholder="Email Address" required></div>
+                <div class="form-group"><input type="text" id="contactSubject" placeholder="Subject"></div>
+                <div class="form-group"><textarea id="contactMessage" placeholder="Your Message..." required></textarea></div>
+                <button type="submit" class="btn-submit">Send Message <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <div id="formFeedback" style="margin-top: 1rem; font-weight: 500;"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 TechPulse — Where innovation meets reliability. All rights reserved.</p>
+    <div style="margin-top: 1rem; gap: 1.5rem; display: flex; justify-content: center;">
+        <i class="fab fa-twitter" style="cursor:pointer;"></i> <i class="fab fa-instagram" style="cursor:pointer;"></i> <i class="fab fa-facebook" style="cursor:pointer;"></i> <i class="fab fa-youtube" style="cursor:pointer;"></i>
+    </div>
+</footer>
+
+<!-- Modal -->
+<div id="detailsModal" class="modal-overlay"><div class="details-modal"><div class="modal-header"><h3><i class="fas fa-info-circle"></i> Product Details</h3><span class="close-modal" id="closeModalBtn">&times;</span></div><div class="modal-body" id="modalBodyContent"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // PRODUCTS with dummy images
+    const products = [
+        { id: 1, name: "Zenbook Pro 16", category: "laptop", price: 1899, image: "https://picsum.photos/id/0/400/300", isLatest: true, featured: true, specs: ["Intel Core i9-13900H", "32GB RAM", "1TB SSD", "NVIDIA RTX 4060", "16\" 4K OLED"] },
+        { id: 2, name: "Razer Blade 15", category: "laptop", price: 2499, image: "https://picsum.photos/id/1/400/300", isLatest: true, featured: true, specs: ["Intel i7-13800H", "16GB DDR5", "1TB NVMe", "RTX 4070", "240Hz QHD"] },
+        { id: 3, name: "Neo Gaming Desktop", category: "desktop", price: 2199, image: "https://picsum.photos/id/2/400/300", isLatest: false, featured: true, specs: ["Ryzen 9 7900X", "32GB DDR5", "2TB SSD", "RTX 4080", "Liquid Cooling"] },
+        { id: 4, name: "Mini PC Core i9", category: "desktop", price: 1299, image: "https://picsum.photos/id/3/400/300", isLatest: true, featured: false, specs: ["Intel i9-12900H", "16GB RAM", "512GB SSD", "WiFi 6E", "VESA Mount"] },
+        { id: 5, name: "Mechanical RGB Keyboard", category: "accessory", price: 89, image: "https://picsum.photos/id/4/400/300", isLatest: true, featured: true, specs: ["RGB Backlight", "Mechanical Switches", "Aluminum Frame", "N-Key Rollover", "USB-C"] },
+        { id: 6, name: "Wireless Gaming Mouse", category: "accessory", price: 49, image: "https://picsum.photos/id/5/400/300", isLatest: false, featured: true, specs: ["25K DPI Sensor", "Optical Switches", "80hr Battery", "RGB", "Lightweight 69g"] },
+        { id: 7, name: "RTX 5080 GPU", category: "component", price: 1299, image: "https://picsum.photos/id/6/400/300", isLatest: true, featured: true, specs: ["16GB GDDR7", "Ray Tracing Gen 4", "DLSS 4", "PCIe 5.0", "Triple Fan"] },
+        { id: 8, name: "32GB DDR5 RAM", category: "component", price: 189, image: "https://picsum.photos/id/7/400/300", isLatest: false, featured: false, specs: ["DDR5 6000MHz", "CL36", "Dual Channel Kit", "Heat Spreader", "Low Profile"] },
+        { id: 9, name: "UltraWide 34\" Monitor", category: "accessory", price: 599, image: "https://picsum.photos/id/8/400/300", isLatest: true, featured: true, specs: ["3440x1440", "144Hz", "IPS Panel", "HDR400", "USB Hub"] },
+        { id: 10, name: "Liquid Cooling Kit", category: "component", price: 149, image: "https://picsum.photos/id/9/400/300", isLatest: false, featured: false, specs: ["240mm Radiator", "ARGB Fans", "Universal Socket", "Low Noise Pump"] },
+        { id: 11, name: "Logitech MX Master 3S", category: "accessory", price: 99, image: "https://picsum.photos/id/10/400/300", isLatest: true, featured: false, specs: ["8K DPI", "MagSpeed Wheel", "Ergonomic", "Multi-device", "USB-C"] },
+        { id: 12, name: "Dell XPS 15", category: "laptop", price: 1799, image: "https://picsum.photos/id/11/400/300", isLatest: false, featured: true, specs: ["Intel i7-13700H", "16GB RAM", "512GB SSD", "RTX 4050", "15.6\" OLED"] }
+    ];
+
+    function renderProductCards(containerId, productArray) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        productArray.forEach(prod => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `<div class="product-img"><img src="${prod.image}" alt="${prod.name}" loading="lazy"></div><div class="product-info"><div class="product-title">${prod.name}</div><div class="product-category"><i class="fas fa-tag"></i> ${prod.category}</div><div class="product-price">$${prod.price}</div><button class="details-btn" data-id="${prod.id}"><i class="fas fa-eye"></i> View Details</button></div>`;
+            container.appendChild(card);
+            card.querySelector('.details-btn').addEventListener('click', () => showProductDetails(prod.id));
+        });
+    }
+
+    function showProductDetails(productId) {
+        const product = products.find(p => p.id === productId);
+        const modalBody = document.getElementById('modalBodyContent');
+        modalBody.innerHTML = `<div class="modal-img"><img src="${product.image}" alt="${product.name}"></div><div class="modal-details"><h2>${product.name}</h2><div class="product-category" style="font-size:1rem;"><i class="fas fa-tag"></i> ${product.category}</div><div class="modal-price">$${product.price}</div><p style="margin:0.5rem 0 1rem; color:#334155;">Experience premium performance with cutting-edge technology.</p><h4><i class="fas fa-microchip"></i> Key Specifications</h4><ul class="spec-list">${product.specs.map(spec => `<li><i class="fas fa-check-circle"></i> ${spec}</li>`).join('')}</ul><div style="margin-top:1.5rem;"><span class="info-badge"><i class="fas fa-shield-alt"></i> 2 Year Warranty</span><span class="info-badge" style="margin-left:0.5rem;"><i class="fas fa-truck"></i> Free Shipping</span></div><button class="btn-primary" style="margin-top:1.5rem; width:100%; background:#2563eb;" id="closeFromInside">Close</button></div>`;
+        document.getElementById('detailsModal').classList.add('active');
+        document.getElementById('closeFromInside')?.addEventListener('click', () => document.getElementById('detailsModal').classList.remove('active'));
+    }
+
+    function renderCategoryProducts(category = "all") {
+        const filtered = category === "all" ? products : products.filter(p => p.category === category);
+        renderProductCards("categoryProductsGrid", filtered);
+    }
+    function renderFeatured() { renderProductCards("allProductsGrid", products.filter(p => p.featured)); }
+
+    function initLatestSwiper() {
+        const latestItems = products.filter(p => p.isLatest);
+        const wrapper = document.getElementById('latestSwiperWrapper');
+        wrapper.innerHTML = '';
+        latestItems.forEach(item => {
+            const slide = document.createElement('div'); slide.className = 'swiper-slide';
+            slide.innerHTML = `<div class="latest-card"><div class="latest-img"><img src="${item.image}" alt="${item.name}"></div><div class="latest-info"><h4>${item.name}</h4><p style="color:#2563eb; font-weight:bold;">$${item.price}</p><button class="details-btn latest-detail" data-id="${item.id}">Quick View <i class="fas fa-eye"></i></button></div></div>`;
+            wrapper.appendChild(slide);
+            slide.querySelector('.latest-detail')?.addEventListener('click', () => showProductDetails(item.id));
+        });
+        new Swiper('.latest-swiper', { slidesPerView: 1, spaceBetween: 20, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } } });
+    }
+
+    // Hero Slider
+    new Swiper('.swiper-hero', { loop: true, autoplay: { delay: 5000, disableOnInteraction: false }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, pagination: { el: '.swiper-pagination', clickable: true } });
+
+    // Category filters
+    document.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderCategoryProducts(btn.dataset.cat); }));
+
+    // Contact Form Handler
+    const contactForm = document.getElementById('contactForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const message = document.getElementById('contactMessage').value.trim();
+        if(!name || !email || !message) {
+            feedbackDiv.innerHTML = '<span style="color:#ef4444;">Please fill all required fields.</span>';
+            return;
+        }
+        feedbackDiv.innerHTML = '<span style="color:#10b981;">✓ Message sent! We\'ll get back to you soon.</span>';
+        contactForm.reset();
+        setTimeout(() => feedbackDiv.innerHTML = '', 4000);
+    });
+
+    // Mobile menu, modal close
+    document.getElementById('menuToggle')?.addEventListener('click', () => document.getElementById('navLinks').classList.toggle('show'));
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('show')));
+    document.getElementById('closeModalBtn')?.addEventListener('click', () => document.getElementById('detailsModal').classList.remove('active'));
+    window.addEventListener('click', (e) => { if(e.target === document.getElementById('detailsModal')) document.getElementById('detailsModal').classList.remove('active'); });
+
+    // Active nav highlight
+    window.addEventListener('scroll', () => { let current = ''; document.querySelectorAll('section, .contact-page').forEach(section => { if(scrollY >= section.offsetTop - 100) current = section.getAttribute('id'); }); document.querySelectorAll('.nav-links a').forEach(a => { a.classList.remove('active'); if(a.getAttribute('href') === `#${current}`) a.classList.add('active'); }); });
+
+    renderCategoryProducts('all'); renderFeatured(); initLatestSwiper();
+</script>
+</body>
+</html>
